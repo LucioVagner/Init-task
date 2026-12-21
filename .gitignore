@@ -1,19 +1,10 @@
-
-cat <<EOF > .gitignore
 *.o
 *.out
 *.exe
-obj/
-bin/
-
-
-init-task
-
-
+/build/
+/init-task
+/save.bin
+/save.bin.tmp
 .DS_Store
 .vscode/
 .idea/
-
-data/*
-!data/.keep
-EOF
