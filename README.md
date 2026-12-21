@@ -1,67 +1,26 @@
-📝 Init-task | CLI Task Manager
+# Init-task — gerenciador de tarefas em C
 
-<p align="center">
-<img src="https://img.shields.io/badge/Language-C-00599C?style=for-the-badge&logo=c&logoColor=white" />
-<img src="https://img.shields.io/badge/Platform-Linux%20%7C%20Windows-000000?style=for-the-badge&logo=linux&logoColor=white" />
-<img src="https://img.shields.io/badge/UFPel-Computer%20Engineering-FFD700?style=for-the-badge" />
-</p>
+Projeto acadêmico de Programação de Computadores (UFPel), desenvolvido por Lúcio Vagner Carvalho Souza e Carlos Henrique Leite Bianchin.
 
-    Projeto desenvolvido para a disciplina de Programação de Computadores da Universidade Federal de Pelotas (UFPel).
+Aplicação de terminal para criar tarefas, consultar a lista, modificar prioridades, marcar como concluída, excluir e persistir os registros em arquivo binário. As tarefas mais recentes aparecem primeiro; a lista simplesmente encadeada é liberada ao encerrar.
 
-O Init-task é um gerenciador de tarefas leve e eficiente que roda diretamente no seu terminal. Construído em C, o projeto foca no uso prático de alocação dinâmica de memória e manipulação de arquivos binários, oferecendo uma experiência robusta e multiplataforma.
-🚀 Funcionalidades
+## Compilação
 
-    Gerenciamento CRUD: Controle total sobre suas tarefas (Criar, Ler, Atualizar e Deletar).
+Com GCC ou outro compilador C11 e GNU Make:
 
-    Persistência Automática: Seus dados são salvos em save.bin e recarregados sempre que você inicia o programa.
-
-    Níveis de Prioridade: Classificação visual para focar no que importa:
-
-        🔴 Urgente | 🟠 Importante | 🟡 Intermediário | 🟢 Não importante.
-
-    Core Multiplataforma: Suporte total para Windows e Linux, com tratamento nativo de cores ANSI, limpeza de tela e encoding de caracteres.
-
-    Interface Intuitiva: Menus coloridos para facilitar a navegação via CLI.
-
-🛠️ Tecnologias e Conceitos Aplicados
-
-O projeto utiliza conceitos fundamentais de Ciência da Computação:
-
-    Estruturas de Dados: Implementação de Lista Simplesmente Encadeada para gerenciamento dinâmico em tempo de execução.
-
-    Gestão de Memória: Uso rigoroso de malloc e free para evitar memory leaks.
-
-    Persistência: Manipulação de arquivos em modo binário (fread/fwrite) para maior performance e integridade.
-
-    Modularização: Divisão lógica do código em módulos (.h e .c) para facilitar a manutenção.
-
-📂 Estrutura do Projeto
-Plaintext
-
-├── src/
-│   ├── main.c          # Ponto de entrada e loop principal
-│   ├── tarefas.c       # Lógica das funcionalidades (CRUD)
-│   ├── tarefas.h       # Protótipos e structs
-│   └── util.c          # Funções auxiliares (UI/Sistema)
-├── resources/
-│   └── recursos.o      # Ícone e recursos (Windows)
-└── save.bin            # Arquivo de persistência (gerado após uso)
-
-📦 Como Compilar e Rodar
-
-Certifique-se de ter o GCC (ou outro compilador C) instalado.
-🐧 Linux
-
-No terminal, utilize o comando:
-Bash
-
-gcc src/*.c -o init-task
+```sh
+make
 ./init-task
+make test
+```
 
-🪟 Windows
+No Windows, use GCC/MinGW e GNU Make via MSYS2 e execute `./init-task.exe`. A implementação usa APIs próprias do sistema para UTF-8 e substituição do arquivo. A compilação Windows requer validação no ambiente de destino.
 
-Para incluir o ícone personalizado, compile linkando o arquivo de recursos:
-Bash
+## Organização
 
-gcc src/*.c resources/recursos.o -o InitTask.exe
-./InitTask.exe
+- `src/main.c`: menu e entrada de dados.
+- `src/tarefas.c`, `src/tarefas.h`: lista encadeada, CRUD e persistência.
+- `src/portabilidade.c`: integração com o terminal.
+- `tests/test_tarefas.c`: testes de operações, ordem, continuidade dos IDs e arquivo truncado.
+
+A aplicação grava `save.bin` no diretório de execução, não na pasta de código. O formato original (registros binários da struct Tarefa) foi preservado para compatibilidade com arquivos da mesma representação C; não é um formato de intercâmbio entre arquiteturas/ABIs. Arquivo inválido não é sobrescrito. Os binários e a amostra legada em `src/` não são necessários para compilar.

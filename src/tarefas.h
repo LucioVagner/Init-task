@@ -1,48 +1,29 @@
-//aqui a gente so esta dando a definição de o que é uma tarefa
-typedef struct{
+#ifndef TAREFAS_H
+#define TAREFAS_H
+
+typedef struct {
     int dia, mes, ano;
+} Data;
 
-}Data;
-
-typedef struct{
+typedef struct {
     int id;
-    char titulo [50];
+    char titulo[50];
     int prioridade;
     int concluido;
     Data prazo;
+} Tarefa;
 
-}Tarefa;
-
-typedef struct No{
+typedef struct No {
     Tarefa info;
-    struct No* prox;
-    
-}No;
+    struct No *prox;
+} No;
 
-//funções utei
+extern const char *const nome_prioridade[5];
+No *buscar(No *lista, int id);
+int inserir(No **lista, const Tarefa *tarefa);
+int remover(No **lista, int id);
+void liberar(No **lista);
+int carregar(No **lista, int *prox_id, const char *arquivo);
+int salvar(const No *lista, const char *arquivo);
 
-
-// Limpa o buffer de entrada (stdin).
-// Usa 'int' para tratar corretamente o EOF que getchar() pode retornar.
-void limpar_buffer() {
-    int c;
-    while ((c = getchar()) != '\n' && c != EOF);
-}
-
-//vetor para prioridades
-const char *nome_prioridade[] = {
-    "Indefinido",
-    "Urgente",
-    "Importante",
-    "Intermediário",
-    "Não importante"
-};
-//cores para o terminal
-#define RED     "\033[31m"
-#define GREEN   "\033[32m"
-#define YELLOW  "\033[33m"
-#define BLUE    "\033[34m"
-#define MAGENTA "\033[35m"
-#define CYAN    "\033[36m"
-#define RESET   "\033[0m"
-#define BOLD "\033[1m"
+#endif
